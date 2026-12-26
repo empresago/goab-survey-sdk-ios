@@ -33,6 +33,9 @@ jobs:
             echo "Payload incompleto. Esperado: version, url, checksum." >&2
             exit 1
           fi
+          # A url vai para o Package.swift dos clientes: só o CDN da GoAB, e versão que não carregue código.
+          [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Versão fora do semver." >&2; exit 1; }
+          [[ "${URL}" =~ ^https://devs\.goab\.io/ios/releases/[A-Za-z0-9._/-]+\.zip$ ]] || { echo "URL fora de https://devs.goab.io/ios/releases/." >&2; exit 1; }
           if ! echo "${CHECKSUM}" | grep -Eq '^[a-f0-9]{64}$'; then
             echo "Checksum inválido (esperado SHA256 hex 64 chars): ${CHECKSUM}" >&2
             exit 1
